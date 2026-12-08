@@ -1,10 +1,397 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<title>My Portfolio</title>
-	</head>
-	<body>
-		<h1>My Portfolio</h1>
-		<p>This is a website I can show off to friends and family.</p>
-	</body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo – 2008 – I build stuff</title>
+  <style>
+    /* 
+      handwritten / notebook vibe, no fancy gradients, 
+      no perfect symmetry — feels like a real person made it 
+    */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fcf9f2;  /* old paper */
+      background-image: 
+        linear-gradient(#ece8dd 1px, transparent 1px),
+        linear-gradient(90deg, #ece8dd 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: -2px -2px;
+      font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", "Segoe Print", "Bradley Hand", cursive, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      color: #1e1b16;
+      line-height: 1.6;
+    }
+
+    /* slightly rotated, irregular card – like a page stuck on a wall */
+    .notebook {
+      max-width: 720px;
+      width: 100%;
+      background: #fffcf7;
+      padding: 2rem 2.2rem 2.5rem;
+      border-radius: 6px 24px 8px 28px;  /* wonky corners */
+      box-shadow: 8px 12px 24px -12px rgba(0, 0, 0, 0.25), 
+                  -4px 0 0 0 #f0e9db inset,
+                  0 0 0 1px #e7dfcf;
+      transform: rotate(-0.6deg);
+      transition: transform 0.2s ease;
+      position: relative;
+      border: 1px solid #e7dfcf;
+    }
+
+    .notebook:hover {
+      transform: rotate(-0.2deg) translateY(-2px);
+    }
+
+    /* washi tape effect */
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 40px;
+      width: 110px;
+      height: 32px;
+      background: rgba(234, 221, 189, 0.7);
+      border-radius: 2px 12px 4px 12px;
+      transform: rotate(-5deg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      border-left: 1px solid rgba(200, 170, 120, 0.5);
+      border-right: 1px solid rgba(200, 170, 120, 0.5);
+    }
+
+    .tape::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      height: 1px;
+      background: rgba(150, 120, 80, 0.2);
+      box-shadow: 0 6px 0 rgba(150, 120, 80, 0.15);
+    }
+
+    /* headings – intentionally imperfect */
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+      line-height: 1.1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.8rem;
+      color: #2a241c;
+      text-shadow: 1px 1px 0 #e8e0d0;
+    }
+
+    .birth-tag {
+      font-size: 1rem;
+      background: #d9d0bd;
+      padding: 0.2rem 0.9rem;
+      border-radius: 20px 4px 20px 4px;
+      font-weight: 400;
+      color: #3b352b;
+      letter-spacing: 0.3px;
+      border: 1px dashed #a89f8b;
+      transform: rotate(1deg);
+      display: inline-block;
+      vertical-align: middle;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    /* subhead with a little personality */
+    .sub-line {
+      font-size: 1.7rem;
+      margin: 0.2rem 0 1.8rem 0;
+      color: #5a4f3c;
+      font-weight: 400;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 2px dotted #cbbfa8;
+      padding-bottom: 0.6rem;
+      width: fit-content;
+      padding-right: 1.5rem;
+    }
+
+    .sub-line span {
+      font-size: 1.9rem;
+      line-height: 1;
+      transform: rotate(5deg);
+      display: inline-block;
+    }
+
+    /* details row – like scribbles in margin */
+    .details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 2.8rem;
+      margin: 2rem 0 1.8rem 0;
+      background: #f8f3e9;
+      padding: 1rem 1.5rem;
+      border-radius: 12px 4px 12px 4px;
+      border-left: 6px solid #d6c8b0;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    .detail-item .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8a7d68;
+      font-weight: 600;
+      background: #ede7db;
+      padding: 0.15rem 0.6rem;
+      border-radius: 20px;
+    }
+
+    .detail-item .value {
+      font-weight: 600;
+      color: #2d261c;
+      background: #fff4e2;
+      padding: 0.15rem 0.8rem;
+      border-radius: 6px 12px 6px 12px;
+      border: 1px solid #e2d4be;
+    }
+
+    /* interest cloud – simple, hand-drawn feel */
+    .interest-cloud {
+      margin: 2rem 0 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 0.9rem;
+      align-items: center;
+    }
+
+    .interest-cloud .hand-tag {
+      background: #f1ebdf;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px 8px 30px 8px;
+      font-size: 1.1rem;
+      color: #2f2a22;
+      border: 1.5px solid #d6c8b0;
+      box-shadow: 2px 2px 0 #d6c8b0;
+      transition: all 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .interest-cloud .hand-tag:hover {
+      background: #fff1dd;
+      box-shadow: 3px 3px 0 #b8a78e;
+      transform: translate(-1px, -1px);
+    }
+
+    /* a casual quote */
+    .quote {
+      background: #f3eee4;
+      padding: 1rem 1.6rem 1rem 2.2rem;
+      border-radius: 16px 4px 16px 4px;
+      margin: 1.8rem 0 1rem;
+      font-size: 1.2rem;
+      color: #3d362b;
+      border-left: 6px solid #b8a78e;
+      font-style: italic;
+      position: relative;
+      box-shadow: 2px 2px 0 #e0d6c5;
+      line-height: 1.5;
+      max-width: 95%;
+    }
+
+    .quote::before {
+      content: "“";
+      font-size: 3.5rem;
+      position: absolute;
+      left: 8px;
+      top: -10px;
+      color: #b8a78e;
+      opacity: 0.5;
+      font-family: serif;
+    }
+
+    /* footer / sign-off */
+    .signature {
+      margin-top: 2.5rem;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #5e5546;
+      border-top: 1px dashed #d6c8b0;
+      padding-top: 1.5rem;
+    }
+
+    .signature .left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3eee4;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px 4px 30px 4px;
+      border: 1px solid #d6c8b0;
+    }
+
+    .signature .right {
+      font-size: 1rem;
+      color: #8a7d68;
+      font-style: italic;
+      letter-spacing: 0.3px;
+    }
+
+    /* small doodle-like decoration */
+    .doodle {
+      position: absolute;
+      right: 30px;
+      bottom: 20px;
+      font-size: 2rem;
+      opacity: 0.2;
+      transform: rotate(15deg);
+      pointer-events: none;
+      font-family: "Comic Sans MS", cursive;
+    }
+
+    /* responsive */
+    @media (max-width: 600px) {
+      .notebook {
+        padding: 1.6rem 1.2rem 2rem;
+        transform: rotate(-0.3deg);
+      }
+
+      h1 {
+        font-size: 2.4rem;
+        gap: 0.4rem;
+      }
+
+      .sub-line {
+        font-size: 1.3rem;
+      }
+
+      .details {
+        gap: 1rem 1.5rem;
+        padding: 0.9rem 1rem;
+      }
+
+      .detail-item {
+        font-size: 1rem;
+      }
+
+      .interest-cloud .hand-tag {
+        font-size: 0.95rem;
+        padding: 0.4rem 0.9rem;
+      }
+
+      .quote {
+        font-size: 1.05rem;
+        padding: 0.9rem 1.2rem 0.9rem 1.8rem;
+      }
+
+      .signature {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+
+      .tape {
+        left: 20px;
+        width: 80px;
+        height: 26px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .sub-line {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notebook">
+    <!-- washi tape: adds handmade feel -->
+    <div class="tape"></div>
+
+    <!-- name + birth year, like written in marker -->
+    <h1>
+      Neo
+      <span class="birth-tag">born '08</span>
+    </h1>
+
+    <!-- subhead: just starting building -->
+    <div class="sub-line">
+      <span>⚡</span> just starting to build
+    </div>
+
+    <!-- info: name, birth, interest (clear + human) -->
+    <div class="details">
+      <div class="detail-item">
+        <span class="label">name</span>
+        <span class="value">Neo</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">born</span>
+        <span class="value">2008</span>
+      </div>
+      <div class="detail-item">
+        <span class="label">status</span>
+        <span class="value">building stuff</span>
+      </div>
+    </div>
+
+    <!-- interests: like scribbled tags -->
+    <div class="interest-cloud">
+      <div class="hand-tag">🛠️ building things</div>
+      <div class="hand-tag">💡 tinkering</div>
+      <div class="hand-tag">🧱 from scratch</div>
+      <div class="hand-tag">⚙️ making stuff</div>
+      <div class="hand-tag">🔧 hands-on</div>
+      <div class="hand-tag">🚀 side projects</div>
+      <div class="hand-tag">✂️ DIY</div>
+    </div>
+
+    <!-- personal quote, handwritten style -->
+    <div class="quote">
+      I just like to build things. Code, prototypes, random ideas — if I can make it with my hands (or keyboard), I'm in.
+    </div>
+
+    <!-- sign-off: makes it feel like a real person wrote it -->
+    <div class="signature">
+      <div class="left">
+        <span>✍️</span> Neo — 2008 — just start building.
+      </div>
+      <div class="right">
+        ( no fancy stuff, just curiosity )
+      </div>
+    </div>
+
+    <!-- tiny hand-drawn-like star -->
+    <div class="doodle">✧</div>
+  </div>
+</body>
 </html>
