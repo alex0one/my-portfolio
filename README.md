@@ -1,2 +1,2 @@
 # my-portfolio
-About myself
+ A bit about me and what i like
